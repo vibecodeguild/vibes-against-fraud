@@ -1,0 +1,88 @@
+=== CDCR NCB rows (STOP primes) — amended_amount is chain total at that approval ===
+  NCB20181099  2019-05-15  Epidaurus DBA Amity Foundation            orig=3,911,432  amd=5,583,493
+  NCB20181103  2019-06-22  Epidaurus DBA Amity Foundation            orig=3,645,897  amd=5,019,482
+  NCB20201886  2021-06-30  Epidaurus DBA Amity Foundation            orig=6,617,521  amd=8,843,687
+  NCB20212249  2022-07-01  Epidaurus DBA Amity Foundation            orig=8,843,687  amd=11,069,854
+  NCB20222537  2023-04-13  Epidaurus DBA Amity Foundation            orig=72,267,490  amd=74,359,455
+  NCB20222536  2023-04-13  Epidaurus DBA Amity Foundation            orig=63,742,921  amd=66,809,662
+  NCB20222533  2023-04-13  Epidaurus DBA Amity Foundation            orig=72,343,095  amd=75,023,522
+  NCB20232887  2024-06-18  Epidaurus DBA Amity Foundation            orig=66,809,662  amd=85,186,248
+  NCB20232885  2024-06-18  Epidaurus DBA Amity Foundation            orig=75,023,522  amd=95,509,484
+  NCB20232886  2024-06-24  Epidaurus DBA Amity Foundation            orig=74,359,455  amd=94,516,270
+  NCB20243038  2025-03-05  Epidaurus DBA Amity Foundation            orig=95,509,484  amd=105,752,464
+  NCB20243036  2025-03-05  Epidaurus DBA Amity Foundation            orig=94,516,270  amd=104,594,678
+  NCB20243037  2025-03-05  Epidaurus DBA Amity Foundation            orig=85,186,248  amd=94,374,542
+  NCB20181101  2019-06-22  Epidaurus DBA Amity foundation            orig=3,921,585  amd=5,351,249
+  NCB20181142  2019-06-13  GEO Reentry Services, LLC                 orig=3,737,632  amd=5,038,777
+  NCB20181144  2019-06-13  GEO Reentry Services, LLC                 orig=3,669,903  amd=5,257,929
+  NCB20181143  2019-06-13  GEO Reentry Services, LLC                 orig=5,316,438  amd=7,332,397
+  NCB20181141  2019-06-13  GEO Reentry Services, LLC                 orig=3,248,325  amd=4,408,704
+  NCB20181140  2019-06-25  GEO Reentry Services, LLC                 orig=3,521,104  amd=4,694,805
+  NCB20201858  2021-06-23  GEO Reentry Services, LLC                 orig=6,696,528  amd=10,044,793
+  NCB20201861  2021-06-23  GEO Reentry Services, LLC                 orig=3,197,212  amd=4,795,818
+  NCB20201869  2021-06-24  GEO Reentry Services, LLC                 orig=3,950,997  amd=5,926,495
+  NCB20201868  2021-06-24  GEO Reentry Services, LLC                 orig=7,476,692  amd=11,215,038
+  NCB20201866  2021-06-24  GEO Reentry Services, LLC                 orig=3,249,911  amd=4,874,866
+  NCB20201865  2021-06-24  GEO Reentry Services, LLC                 orig=3,796,758  amd=5,966,333
+  NCB20201860  2021-06-29  GEO Reentry Services, LLC                 orig=6,933,580  amd=10,400,371
+  NCB20201876  2021-07-02  GEO Reentry Services, LLC                 orig=3,256,684  amd=4,885,026
+  NCB20201874  2021-06-30  HealthRIGHT 360                           orig=3,200,000  amd=4,800,000
+  NCB20181130  2019-05-25  HealthRight 360                           orig=3,640,379  amd=5,160,767
+  NCB20181133  2019-06-11  HealthRight 360                           orig=1,854,997  amd=2,639,288
+  NCB20181132  2019-06-11  HealthRight 360                           orig=4,065,548  amd=5,762,091
+  NCB20181131  2019-06-11  HealthRight 360                           orig=3,166,516  amd=4,433,595
+  NCB20201854  2021-06-25  WestCare California, Inc.                 orig=3,200,000  amd=4,800,000
+  NCB20181148  2019-05-25  WestCare of California, Inc.              orig=2,817,921  amd=3,755,983
+  NCB20181147  2019-05-25  WestCare of California, Inc.              orig=3,675,334  amd=4,978,917
+  NCB20181150  2019-06-13  WestCare of California, Inc.              orig=3,740,050  amd=5,104,798
+  NCB20181151  2019-06-13  WestCare of California, Inc.              orig=3,372,772  amd=4,551,535
+  NCB20181123  2019-06-13  WestCare of California, Inc.              orig=3,787,840  amd=5,288,756
+
+=== Latest NCB per vendor (max approved_on; sum of latest amended across open tracks) ===
+
+HealthRight 360 latest approval date cluster: 2021-06-30  concurrent-ish sum=4,800,000
+  NCB20201874  amd=4,800,000  HealthRIGHT 360
+
+WestCare latest approval date cluster: 2021-06-25  concurrent-ish sum=4,800,000
+  NCB20201854  amd=4,800,000  WestCare California, Inc.
+
+Amity/Epidaurus latest approval date cluster: 2025-03-05  concurrent-ish sum=304,721,683
+  NCB20243038  amd=105,752,464  Epidaurus DBA Amity Foundation
+  NCB20243036  amd=104,594,678  Epidaurus DBA Amity Foundation
+  NCB20243037  amd=94,374,542  Epidaurus DBA Amity Foundation
+
+GEO Reentry latest approval date cluster: 2021-07-02  concurrent-ish sum=4,885,026
+  NCB20201876  amd=4,885,026  GEO Reentry Services, LLC
+
+=== Grants (v_grant_awards) ===
+  Epidaurus                                     FY2023-2024 Workforce Development Board         4,759,885 n=1
+  Epidaurus                                     FY2024-2025 Department of Health Care Serv     27,326,041 n=1
+  Epidaurus DBA Amity Foundation                FY2022-2023 Commission on the Status of Wo         30,000 n=1
+  Epidaurus dba Amity Foundation                FY2024-2025 Board of State and Community C      4,499,999 n=1
+  HealthRIGHT 360                               FY2022-2023 Department of Health Care Serv      1,150,000 n=2
+  HealthRIGHT 360                               FY2024-2025 Department of Health Care Serv     60,942,401 n=2
+  HealthRIGHT 360 PA Postgraduate Fellowship    FY2023-2024 Department of Health Care Acce        160,000 n=1
+  HealthRIGHT 360-Pomona                        FY2023-2024 Department of Health Care Serv        550,000 n=1
+  HealthRIGHT 360-San Francisco                 FY2023-2024 Department of Health Care Serv        550,000 n=1
+  HealthRIGHT360                                FY2023-2024 Department of Health Care Serv        800,000 n=1
+  HealthRight 360 FNP Postgraduate Fellowship   FY2023-2024 Department of Health Care Acce         80,000 n=1
+  WestCare California, Inc.                     FY2024-2025 Board of State and Community C      4,490,964 n=1
+
+=== FI$Cal vendor transactions (if any) ===
+  cols sample: ['business_unit', 'agency_name', 'department_name', 'document_id', 'related_document', 'accounting_date', 'fiscal_year_begin', 'accounting_period', 'VENDOR_NAME', 'account', 'account_type', 'account_category']
+  amt_col=monetary_amount
+  EPIDAURUS                                                 237,948 n=5
+  HEALTHRIGHT 360                                            85,046 n=5
+  WESTCARE CALIFORNIA INC                                    55,645 n=1
+
+=== Mosaic F625 firm total by year (all clients) ===
+  2022  fees=1,435,107  distinct_clients=24
+  2023  fees=1,660,386  distinct_clients=30
+  2024  fees=1,741,250  distinct_clients=28
+  2025  fees=1,779,250  distinct_clients=27
+  2026  fees=382,000  distinct_clients=26
+
+=== Mosaic F625 STOP trio cumulative ===
+  AMITY FOUNDATION                    240,000
+  WESTCARE (all names)                225,000
+  HEALTH RIGHT 360                    222,500

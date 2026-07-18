@@ -1,0 +1,103 @@
+=== ALL AMITY/EPIDAURUS NCB ROWS ===
+NCB20181099    NCB      2019-05-15  orig=  3,911,432.50  amd=  5,583,492.59  delta=  1,672,060.09  Non-IT Services
+NCB20181101    NCB      2019-06-22  orig=  3,921,585.22  amd=  5,351,248.57  delta=  1,429,663.35  Non-IT Services
+NCB20181103    NCB      2019-06-22  orig=  3,645,897.10  amd=  5,019,481.51  delta=  1,373,584.41  Non-IT Services
+NCB20201886    NCB      2021-06-30  orig=  6,617,521.20  amd=  8,843,687.44  delta=  2,226,166.24  Non-IT Services
+NCB20212249    NCB      2022-07-01  orig=  8,843,687.44  amd= 11,069,853.68  delta=  2,226,166.24  Non-IT Services
+NCB20222533    NCB      2023-04-13  orig= 72,343,095.00  amd= 75,023,521.86  delta=  2,680,426.86  Non-IT Services
+NCB20222536    NCB      2023-04-13  orig= 63,742,921.00  amd= 66,809,662.00  delta=  3,066,741.00  Non-IT Services
+NCB20222537    NCB      2023-04-13  orig= 72,267,490.00  amd= 74,359,455.27  delta=  2,091,965.27  Non-IT Services
+NCB20232885    NCB      2024-06-18  orig= 75,023,521.86  amd= 95,509,483.50  delta= 20,485,961.64  Non-IT Services
+NCB20232887    NCB      2024-06-18  orig= 66,809,662.00  amd= 85,186,248.32  delta= 18,376,586.32  Non-IT Services
+NCB20232886    NCB      2024-06-24  orig= 74,359,455.27  amd= 94,516,270.09  delta= 20,156,814.82  Non-IT Services
+NCB20243036    NCB      2025-03-05  orig= 94,516,270.09  amd=104,594,677.50  delta= 10,078,407.41  Non-IT Services
+NCB20243037    NCB      2025-03-05  orig= 85,186,248.32  amd= 94,374,541.50  delta=  9,188,293.18  Non-IT Services
+NCB20243038    NCB      2025-03-05  orig= 95,509,483.50  amd=105,752,464.34  delta= 10,242,980.84  Non-IT Services
+
+=== CHAIN LINKING (orig of B ≈ amd of A within $1) ===
+Found 7 chains (14 rows)
+
+--- TRACK 1 (3 rows) ---
+  2023-04-13  NCB20222533     orig= 72,343,095.00 → amd= 75,023,521.86
+  2024-06-18  NCB20232885     orig= 75,023,521.86 → amd= 95,509,483.50
+  2025-03-05  NCB20243038     orig= 95,509,483.50 → amd=105,752,464.34
+  GROWTH: 72,343,095 → 105,752,464  (1.5x)  span 2023-04-13 → 2025-03-05
+
+--- TRACK 2 (3 rows) ---
+  2023-04-13  NCB20222537     orig= 72,267,490.00 → amd= 74,359,455.27
+  2024-06-24  NCB20232886     orig= 74,359,455.27 → amd= 94,516,270.09
+  2025-03-05  NCB20243036     orig= 94,516,270.09 → amd=104,594,677.50
+  GROWTH: 72,267,490 → 104,594,678  (1.4x)  span 2023-04-13 → 2025-03-05
+
+--- TRACK 3 (3 rows) ---
+  2023-04-13  NCB20222536     orig= 63,742,921.00 → amd= 66,809,662.00
+  2024-06-18  NCB20232887     orig= 66,809,662.00 → amd= 85,186,248.32
+  2025-03-05  NCB20243037     orig= 85,186,248.32 → amd= 94,374,541.50
+  GROWTH: 63,742,921 → 94,374,542  (1.5x)  span 2023-04-13 → 2025-03-05
+
+--- TRACK 4 (2 rows) ---
+  2021-06-30  NCB20201886     orig=  6,617,521.20 → amd=  8,843,687.44
+  2022-07-01  NCB20212249     orig=  8,843,687.44 → amd= 11,069,853.68
+  GROWTH: 6,617,521 → 11,069,854  (1.7x)  span 2021-06-30 → 2022-07-01
+
+--- TRACK 5 (1 rows) ---
+  2019-05-15  NCB20181099     orig=  3,911,432.50 → amd=  5,583,492.59
+  GROWTH: 3,911,432 → 5,583,493  (1.4x)  span 2019-05-15 → 2019-05-15
+
+--- TRACK 6 (1 rows) ---
+  2019-06-22  NCB20181101     orig=  3,921,585.22 → amd=  5,351,248.57
+  GROWTH: 3,921,585 → 5,351,249  (1.4x)  span 2019-06-22 → 2019-06-22
+
+--- TRACK 7 (1 rows) ---
+  2019-06-22  NCB20181103     orig=  3,645,897.10 → amd=  5,019,481.51
+  GROWTH: 3,645,897 → 5,019,482  (1.4x)  span 2019-06-22 → 2019-06-22
+
+=== LATEST APPROVAL CLUSTER: 2025-03-05 ===
+Rows: 3  concurrent sum amended = $304,721,683.34
+  NCB20243036  $104,594,677.50
+  NCB20243037  $94,374,541.50
+  NCB20243038  $105,752,464.34
+
+=== VS STOP PA5 EXHIBIT B-2 ===
+STOP PA5 TOTAL AGREEMENT (5 yrs thru Jun 2023): $121,915,517.12
+STOP PA5 avg annual: $24,383,103.42
+NCB concurrent (latest cluster): $304,721,683.34
+NCB concurrent / STOP PA5 total: 2.50x
+NCB concurrent / STOP PA5 annual: 12.5 years of PA5 at avg rate
+
+=== NCB STATE AT STOP MILESTONES ===
+  As of end FY18/19 (2019-06-30): 3 active chain tips, sum amended=$15,954,223
+    NCB20181099  $5,583,493  (approved 2019-05-15)
+    NCB20181101  $5,351,249  (approved 2019-06-22)
+    NCB20181103  $5,019,482  (approved 2019-06-22)
+  As of mid-2021 (peers last NCB): 4 active chain tips, sum amended=$24,797,910
+    NCB20201886  $8,843,687  (approved 2021-06-30)
+    NCB20181099  $5,583,493  (approved 2019-05-15)
+    NCB20181101  $5,351,249  (approved 2019-06-22)
+    NCB20181103  $5,019,482  (approved 2019-06-22)
+  As of STOP B-2 end (2023-06-30): 7 active chain tips, sum amended=$243,216,715
+    NCB20222533  $75,023,522  (approved 2023-04-13)
+    NCB20222537  $74,359,455  (approved 2023-04-13)
+    NCB20222536  $66,809,662  (approved 2023-04-13)
+    NCB20212249  $11,069,854  (approved 2022-07-01)
+    NCB20181099  $5,583,493  (approved 2019-05-15)
+    NCB20181101  $5,351,249  (approved 2019-06-22)
+    NCB20181103  $5,019,482  (approved 2019-06-22)
+  As of latest (2025-03-05): 7 active chain tips, sum amended=$331,745,760
+    NCB20243038  $105,752,464  (approved 2025-03-05)
+    NCB20243036  $104,594,678  (approved 2025-03-05)
+    NCB20243037  $94,374,542  (approved 2025-03-05)
+    NCB20212249  $11,069,854  (approved 2022-07-01)
+    NCB20181099  $5,583,493  (approved 2019-05-15)
+    NCB20181101  $5,351,249  (approved 2019-06-22)
+    NCB20181103  $5,019,482  (approved 2019-06-22)
+
+=== OTHER AMITY SIGNALS IN DB ===
+Grants:
+  FY2024-2025 Department of Health Care Services       $    27,326,041  Amity 3801 Residential Campus
+  FY2023-2024 Workforce Development Board              $     4,759,885  AmityWorks - HIRE - Los Angeles County
+  FY2024-2025 Board of State and Community Corrections $     4,499,999  Returning Home Wel: Integrated Reentry Support Ser
+  FY2022-2023 Commission on the Status of Women and Gi $        30,000  Returning Home Well Initiative
+
+NCB types:
+  'NCB': n=14 sum_amd=831,994,088

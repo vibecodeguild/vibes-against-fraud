@@ -1,0 +1,26 @@
+# ── Data: never commit ───────────────────────────────────────────────
+# Raw downloads are multi-GB and re-fetchable via URLs in docs/DATASETS.md.
+# data/ also contains generated review files with person-level names from
+# public datasets — keep those local.
+data/
+db/
+
+# ── Agent / tool workspaces ──────────────────────────────────────────
+.agents/
+.codex-tmp/
+.venv/
+node_modules/
+.claude/settings.local.json
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+
+# ── Archives & large binaries ────────────────────────────────────────
+*.zip
+*.duckdb
+*.duckdb.wal
+
+# ── OS noise ─────────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store

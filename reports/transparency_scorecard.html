@@ -1,0 +1,266 @@
+<title>CA Spending Transparency Scorecard — April 2026</title>
+<style>
+  :root {
+    --paper: #F2F4F6;
+    --panel: #FFFFFF;
+    --ink: #1A2430;
+    --muted: #5A6B7C;
+    --line: #D4DAE1;
+    --gold: #A87E24;
+    --vis: #2E7D6B;
+    --vis-soft: #DDEBE7;
+    --darkmoney: #26313E;
+    --warn: #B3512F;
+    --warn-soft: #F4E3DC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10161D;
+      --panel: #171F28;
+      --ink: #DEE6EE;
+      --muted: #8FA0B1;
+      --line: #2C3945;
+      --gold: #D3A94C;
+      --vis: #4CAF95;
+      --vis-soft: #1D3A33;
+      --darkmoney: #3A4756;
+      --warn: #D97A54;
+      --warn-soft: #3B2318;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10161D; --panel: #171F28; --ink: #DEE6EE; --muted: #8FA0B1;
+    --line: #2C3945; --gold: #D3A94C; --vis: #4CAF95; --vis-soft: #1D3A33;
+    --darkmoney: #3A4756; --warn: #D97A54; --warn-soft: #3B2318;
+  }
+  :root[data-theme="light"] {
+    --paper: #F2F4F6; --panel: #FFFFFF; --ink: #1A2430; --muted: #5A6B7C;
+    --line: #D4DAE1; --gold: #A87E24; --vis: #2E7D6B; --vis-soft: #DDEBE7;
+    --darkmoney: #26313E; --warn: #B3512F; --warn-soft: #F4E3DC;
+  }
+
+  html { background: var(--paper); }
+  body {
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0 20px 80px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .display { font-family: 'Arial Narrow', 'Franklin Gothic Medium', 'Segoe UI', sans-serif; }
+  .mono { font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; }
+
+  header { padding: 48px 0 28px; border-bottom: 3px solid var(--ink); }
+  .eyebrow {
+    font-family: 'Arial Narrow', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+    text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px;
+    color: var(--gold); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 {
+    font-family: 'Arial Narrow', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+    font-size: clamp(34px, 5.5vw, 56px); line-height: 1.04; margin: 0 0 14px;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .dek { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0 0 8px; }
+  .dateline {
+    font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12.5px;
+    color: var(--muted); margin: 14px 0 0;
+  }
+
+  /* hero coverage bar */
+  .hero { padding: 34px 0 8px; }
+  .hero-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .hero-label .lit { color: var(--vis); font-weight: 700; }
+  .hero-label .dark { color: var(--muted); }
+  .coverage {
+    height: 46px; border-radius: 4px; overflow: hidden; display: flex;
+    border: 1px solid var(--line); background: var(--darkmoney);
+  }
+  .coverage .lit-seg { background: var(--vis); width: 11.7%; min-width: 2px; }
+  .coverage-caption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 30px 0 0; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 16px 18px; }
+  .tile .num { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .tile .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .tile.warn { border-top-color: var(--warn); }
+  .tile.vis  { border-top-color: var(--vis); }
+
+  section { margin-top: 46px; }
+  h2 {
+    font-family: 'Arial Narrow', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+    font-size: 26px; margin: 0 0 6px; letter-spacing: 0.005em;
+  }
+  .section-note { color: var(--muted); font-size: 15px; max-width: 72ch; margin: 0 0 18px; }
+
+  /* missing departments */
+  .missing { background: var(--warn-soft); border: 1px solid var(--warn); border-left-width: 6px; padding: 18px 22px; }
+  .missing h2 { color: var(--warn); }
+  .missing ul { margin: 10px 0 6px; padding-left: 20px; }
+  .missing li { margin: 5px 0; }
+  .missing .est { font-family: Consolas, monospace; font-size: 13px; color: var(--muted); }
+
+  /* table */
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 780px; }
+  thead th {
+    font-family: 'Arial Narrow', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+    text-transform: uppercase; letter-spacing: 0.07em; font-size: 12px;
+    text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--ink);
+    cursor: pointer; user-select: none; white-space: nowrap; background: var(--panel);
+    position: sticky; top: 0;
+  }
+  thead th .arrow { color: var(--gold); }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:hover { background: color-mix(in srgb, var(--gold) 7%, transparent); }
+  td.num, th.num { text-align: right; font-family: Consolas, 'Cascadia Mono', monospace; font-variant-numeric: tabular-nums; }
+  .dept { font-weight: 700; }
+  .agency { color: var(--muted); font-size: 12px; display: block; }
+  .bar-cell { width: 220px; min-width: 160px; }
+  .bar { height: 14px; background: var(--darkmoney); border-radius: 2px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--vis); }
+  .flag { color: var(--warn); font-weight: 700; font-family: Consolas, monospace; font-size: 12px; white-space: nowrap; }
+  .pct-good { color: var(--vis); font-weight: 700; }
+  .pct-bad { color: var(--warn); font-weight: 700; }
+
+  .foot { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 13.5px; color: var(--muted); }
+  .foot ol { padding-left: 20px; } .foot li { margin: 6px 0; max-width: 85ch; }
+  a { color: var(--gold); }
+  @media (prefers-reduced-motion: no-preference) {
+    .coverage .lit-seg { animation: grow 900ms ease-out; }
+    @keyframes grow { from { width: 0; } }
+  }
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Vibes Against Fraud · Data Brief №1</p>
+  <h1>California publishes who it pays for 12&nbsp;cents of every dollar it spends.</h1>
+  <p class="dek">A department-by-department scorecard of payee visibility in Open FI$Cal,
+  the State of California's official spending-transparency system — built from the state's
+  own published transaction files for April 2026.</p>
+  <p class="dateline mono">SOURCE: open.fiscal.ca.gov monthly transaction files (FY25 P10) · COMPILED 2026-07-18 · ONE FULL MONTH: $40.9B ACROSS 178 DEPARTMENTS</p>
+</header>
+
+<div class="hero">
+  <div class="hero-label display">
+    <span class="lit">▮ PAYEE VISIBLE — $4.81B (11.7%)</span>
+    <span class="dark">PAYEE INVISIBLE OR MASKED — $36.1B (88.3%)</span>
+  </div>
+  <div class="coverage"><span class="lit-seg"></span></div>
+  <p class="coverage-caption">Of the $40.9 billion the state spent in April 2026, only the
+  green sliver names who received the money. The rest is published without any payee —
+  or belongs to departments that do not appear in the transparency system at all.</p>
+
+  <div class="tiles display">
+    <div class="tile"><div class="num mono">$40.9B</div><div class="lbl">Total April 2026 spending in Open FI$Cal</div></div>
+    <div class="tile vis"><div class="num mono">$4.81B</div><div class="lbl">Spending with a named payee (11.7%)</div></div>
+    <div class="tile warn"><div class="num mono">5+</div><div class="lbl">Major departments absent from the system entirely</div></div>
+    <div class="tile warn"><div class="num mono">$3.3B/yr</div><div class="lbl">CalRecycle payments to payee "CONFIDENTIAL" (12-month confirmed)</div></div>
+  </div>
+</div>
+
+<section class="missing">
+  <h2>Missing from the books entirely</h2>
+  <p class="section-note">These departments do not appear anywhere in Open FI$Cal's published
+  transaction files — not with masked payees, not at all. The likely explanation is that they
+  never migrated onto the FI$Cal accounting system, but the transparency site does not
+  disclose the omission. Their combined budgets are on the order of $45+ billion a year.</p>
+  <ul>
+    <li><strong>Department of Corrections &amp; Rehabilitation</strong> <span class="est">~$14B/yr budget</span></li>
+    <li><strong>Caltrans (Department of Transportation)</strong> <span class="est">~$15B+/yr budget</span></li>
+    <li><strong>Department of Motor Vehicles</strong> <span class="est">~$1.5B/yr budget</span></li>
+    <li><strong>Department of Justice</strong> <span class="est">~$1.2B/yr budget</span></li>
+    <li><strong>Department of Water Resources</strong> <span class="est">~$3B+/yr budget</span></li>
+  </ul>
+  <p class="section-note" style="margin-bottom:0">Practical effect: the question
+  <em>"which vendors does CDCR pay?"</em> cannot be answered from the state's own
+  transparency portal. (This matters directly to our active review of no-bid corrections
+  contracts.)</p>
+</section>
+
+<section>
+  <h2>Department scorecard</h2>
+  <p class="section-note">Every department with ≥ $1M in April 2026 spending. <strong>% visible</strong>
+  = dollars in the vendor-named files ÷ dollars in the complete spending file for the same month.
+  Click a column header to sort. <span class="flag">⚠ FILES DISAGREE</span> marks departments where
+  the vendor-named total <em>exceeds</em> total reported spending — the two official products use
+  accounting bases that don't reconcile.</p>
+  <div class="table-scroll">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="dept">Department <span class="arrow"></span></th>
+        <th class="num" data-k="all_m">All spending $M <span class="arrow"></span></th>
+        <th class="num" data-k="named_m">Payee-named $M <span class="arrow"></span></th>
+        <th class="num" data-k="pct">% visible <span class="arrow"></span></th>
+        <th class="bar-cell" data-k="pct">Visibility <span class="arrow"></span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="foot">
+  <h2 class="display" style="font-size:18px">Method &amp; honest caveats</h2>
+  <ol>
+    <li><strong>One month.</strong> This scorecard covers April 2026 (FY25 period 10), the most recent
+    published month. Percentages will wobble month to month; the 12-month CalRecycle figure is the
+    only multi-month number here.</li>
+    <li><strong>"Invisible" is not "improper."</strong> The vendor-named files are documented as a subset;
+    some flows legitimately lack a payee (payroll aggregates, benefit payments to individuals, refunds,
+    interfund transfers). The finding is about <em>transparency coverage</em>, not wrongdoing.</li>
+    <li><strong>CSU campuses show 0%</strong> — likely a systemwide reporting convention, not 23 separate scandals.</li>
+    <li><strong>Rows over 100%</strong> (CalRecycle 187%, First 5 California 198%, Pesticide Regulation 165%,
+    HCD 107%…) mean the state's two published products contradict each other for that department.</li>
+    <li><strong>Reproducible:</strong> project analysis file <span class="mono">analysis/vendor_invisible_by_department.py</span>;
+    raw sources: <a href="https://open.fiscal.ca.gov/download-expenditures.html">open.fiscal.ca.gov download page</a>
+    (Monthly Vendor + Monthly Spending transaction files).</li>
+    <li>Compiled by the Vibes Against Fraud project (human + Claude/Codex/Grok). Anomalies are leads
+    that warrant review, never accusations.</li>
+  </ol>
+</section>
+</div>
+
+<script>
+const DATA = [{"agency": "Health and Human Services", "dept": "State Dept Hlth Care Services", "all_m": 16091.1, "named_m": 105.83, "pct": 0.7}, {"agency": "Health and Human Services", "dept": "Department of Social Services", "all_m": 6306.84, "named_m": 186.1, "pct": 3.0}, {"agency": "Education", "dept": "Department of Education", "all_m": 5528.61, "named_m": 717.7, "pct": 13.0}, {"agency": "Labor & Workforce Development", "dept": "Employment Development Dept", "all_m": 2261.19, "named_m": 69.0, "pct": 3.1}, {"agency": "Health and Human Services", "dept": "Dept of Developmental Services", "all_m": 1602.16, "named_m": 150.22, "pct": 9.4}, {"agency": "Education", "dept": "University of California", "all_m": 514.77, "named_m": 0.0, "pct": 0.0}, {"agency": "Health and Human Services", "dept": "Dept of Child Support Services", "all_m": 512.83, "named_m": 11.26, "pct": 2.2}, {"agency": "Legislative, Judicial, & Exec", "dept": "Judicial Branch", "all_m": 487.38, "named_m": 133.56, "pct": 27.4}, {"agency": "Education", "dept": "Community Colleges-Bd of Gov", "all_m": 427.7, "named_m": 38.45, "pct": 9.0}, {"agency": "General Government", "dept": "State Compensation Insurnce Fd", "all_m": 366.65, "named_m": 0.0, "pct": 0.0}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Housing & Community Developmnt", "all_m": 361.26, "named_m": 387.91, "pct": 107.4}, {"agency": "Natural Resources", "dept": "CAL FIRE", "all_m": 361.17, "named_m": 151.71, "pct": 42.0}, {"agency": "Health and Human Services", "dept": "Department of Public Health", "all_m": 338.91, "named_m": 234.57, "pct": 69.2}, {"agency": "Legislative, Judicial, & Exec", "dept": "State Treasurer", "all_m": 334.65, "named_m": 2.8, "pct": 0.8}, {"agency": "Education", "dept": "CA Student Aid Commission", "all_m": 317.02, "named_m": 3.08, "pct": 1.0}, {"agency": "Education", "dept": "Board of Trustees-Fiscal Mgmt", "all_m": 308.15, "named_m": 0.0, "pct": 0.0}, {"agency": "Transportation", "dept": "Dept of the CA Highway Patrol", "all_m": 294.49, "named_m": 31.8, "pct": 10.8}, {"agency": "Health and Human Services", "dept": "Department of State Hospitals", "all_m": 282.16, "named_m": 76.86, "pct": 27.2}, {"agency": "Government Operations", "dept": "Department of General Services", "all_m": 254.72, "named_m": 138.72, "pct": 54.5}, {"agency": "Environmental Protection", "dept": "State Water Resources Control", "all_m": 222.36, "named_m": 126.94, "pct": 57.1}, {"agency": "Legislative, Judicial, & Exec", "dept": "Office of Emergency Services", "all_m": 187.42, "named_m": 170.31, "pct": 90.9}, {"agency": "Environmental Protection", "dept": "Resources Recycling & Recovery", "all_m": 181.27, "named_m": 339.19, "pct": 187.1}, {"agency": "Labor & Workforce Development", "dept": "Dept of Industrial Relations", "all_m": 160.99, "named_m": 30.34, "pct": 18.8}, {"agency": "Legislative, Judicial, & Exec", "dept": "CA State Lottery Commission", "all_m": 151.48, "named_m": 16.08, "pct": 10.6}, {"agency": "Environmental Protection", "dept": "State Air Resources Board", "all_m": 132.68, "named_m": 94.43, "pct": 71.2}, {"agency": "Government Operations", "dept": "Franchise Tax Board", "all_m": 126.7, "named_m": 52.7, "pct": 41.6}, {"agency": "Government Operations", "dept": "Department of Technology", "all_m": 120.7, "named_m": 104.81, "pct": 86.8}, {"agency": "Transportation", "dept": "High Speed Rail Authority", "all_m": 107.53, "named_m": 103.89, "pct": 96.6}, {"agency": "Natural Resources", "dept": "Dept of Parks & Recreation", "all_m": 99.56, "named_m": 59.86, "pct": 60.1}, {"agency": "Health and Human Services", "dept": "CA Health Benefit Exchange", "all_m": 97.03, "named_m": 17.42, "pct": 18.0}, {"agency": "Legislative, Judicial, & Exec", "dept": "Department of Insurance", "all_m": 93.27, "named_m": 78.83, "pct": 84.5}, {"agency": "Health and Human Services", "dept": "Health Care Access and Informa", "all_m": 91.96, "named_m": 81.1, "pct": 88.2}, {"agency": "General Government", "dept": "Public Utilities Commission", "all_m": 86.8, "named_m": 62.94, "pct": 72.5}, {"agency": "Natural Resources", "dept": "Department of Fish & Wildlife", "all_m": 85.4, "named_m": 43.15, "pct": 50.5}, {"agency": "Legislative, Judicial, & Exec", "dept": "State Controller", "all_m": 79.42, "named_m": 30.68, "pct": 38.6}, {"agency": "Health and Human Services", "dept": "California Department of Aging", "all_m": 66.48, "named_m": 59.51, "pct": 89.5}, {"agency": "Natural Resources", "dept": "Energy Resources Conservation", "all_m": 66.09, "named_m": 54.37, "pct": 82.3}, {"agency": "Legislative, Judicial, & Exec", "dept": "Sec Transportation Agency", "all_m": 66.0, "named_m": 65.52, "pct": 99.3}, {"agency": "Education", "dept": "CSU Long Beach", "all_m": 64.95, "named_m": 0.0, "pct": 0.0}, {"agency": "Government Operations", "dept": "Dept of Tax and Fee Admin", "all_m": 61.4, "named_m": 16.07, "pct": 26.2}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Department of Consumer Affairs", "all_m": 60.92, "named_m": 18.11, "pct": 29.7}, {"agency": "Health and Human Services", "dept": "First 5 California", "all_m": 58.36, "named_m": 115.66, "pct": 198.2}, {"agency": "Corrections and Rehabilitation", "dept": "State & Community Corrections", "all_m": 58.23, "named_m": 46.43, "pct": 79.7}, {"agency": "Education", "dept": "Cal-Poly San Luis Obispo", "all_m": 56.18, "named_m": 0.0, "pct": 0.0}, {"agency": "General Government", "dept": "Dept of Veterans Affairs", "all_m": 54.94, "named_m": 15.31, "pct": 27.9}, {"agency": "Education", "dept": "Teacher Credentialing Comm", "all_m": 53.38, "named_m": 50.6, "pct": 94.8}, {"agency": "Legislative, Judicial, & Exec", "dept": "Office of Systems Integration", "all_m": 52.74, "named_m": 46.54, "pct": 88.3}, {"agency": "General Government", "dept": "Dept of Food & Agriculture", "all_m": 50.75, "named_m": 43.31, "pct": 85.3}, {"agency": "Education", "dept": "CSU San Diego", "all_m": 48.0, "named_m": 0.0, "pct": 0.0}, {"agency": "Environmental Protection", "dept": "Dept of Pesticide Regulation", "all_m": 47.74, "named_m": 78.94, "pct": 165.4}, {"agency": "Education", "dept": "CSU Health Ben for Ret  Annuit", "all_m": 44.51, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Fullerton", "all_m": 42.92, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU San Jose", "all_m": 42.62, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Northridge", "all_m": 40.7, "named_m": 0.0, "pct": 0.0}, {"agency": "Environmental Protection", "dept": "Dept Toxic Substances Control", "all_m": 38.7, "named_m": 20.62, "pct": 53.3}, {"agency": "Legislative, Judicial, & Exec", "dept": "Sec Natural Resources", "all_m": 38.4, "named_m": 36.81, "pct": 95.9}, {"agency": "Education", "dept": "CSU Sacramento", "all_m": 37.76, "named_m": 0.0, "pct": 0.0}, {"agency": "Health and Human Services", "dept": "Community Srvcs & Development", "all_m": 33.92, "named_m": 32.14, "pct": 94.7}, {"agency": "Education", "dept": "CSU San Francisco", "all_m": 31.8, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "Polytechnic University Pomona", "all_m": 29.75, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU San Bernardino", "all_m": 28.57, "named_m": 0.0, "pct": 0.0}, {"agency": "General Government", "dept": "Military Department", "all_m": 27.92, "named_m": 9.88, "pct": 35.4}, {"agency": "Education", "dept": "CA State Library", "all_m": 27.01, "named_m": 25.25, "pct": 93.5}, {"agency": "Education", "dept": "CSU Fresno", "all_m": 26.28, "named_m": 0.0, "pct": 0.0}, {"agency": "Natural Resources", "dept": "Department of Conservation", "all_m": 24.43, "named_m": 8.02, "pct": 32.8}, {"agency": "Legislative, Judicial, & Exec", "dept": "Office of Planning & Research", "all_m": 24.11, "named_m": 23.22, "pct": 96.3}, {"agency": "Education", "dept": "CSU Los Angeles", "all_m": 23.51, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Chico", "all_m": 20.85, "named_m": 0.0, "pct": 0.0}, {"agency": "Legislative, Judicial, & Exec", "dept": "Business & Economic Developmnt", "all_m": 20.6, "named_m": 18.25, "pct": 88.6}, {"agency": "Education", "dept": "CSU San Marcos", "all_m": 20.03, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Humboldt", "all_m": 18.76, "named_m": 0.0, "pct": 0.0}, {"agency": "Government Operations", "dept": "Department of Human Resources", "all_m": 18.45, "named_m": 2.94, "pct": 15.9}, {"agency": "Education", "dept": "CSU East Bay", "all_m": 16.47, "named_m": 0.0, "pct": 0.0}, {"agency": "General Government", "dept": "Financial Information System", "all_m": 15.71, "named_m": 10.43, "pct": 66.4}, {"agency": "Natural Resources", "dept": "CA Conservation Corps", "all_m": 15.28, "named_m": 4.46, "pct": 29.2}, {"agency": "Education", "dept": "School Facilities Aid Program", "all_m": 14.33, "named_m": 16.4, "pct": 114.5}, {"agency": "Education", "dept": "CSU Bakersfield", "all_m": 14.03, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Monterey Bay", "all_m": 13.88, "named_m": 0.0, "pct": 0.0}, {"agency": "Education", "dept": "CSU Stanislaus", "all_m": 13.68, "named_m": 0.0, "pct": 0.0}, {"agency": "Natural Resources", "dept": "Wildlife Conservation Board", "all_m": 13.37, "named_m": 11.86, "pct": 88.8}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Dept of Finan Protec and Innov", "all_m": 13.02, "named_m": 1.78, "pct": 13.7}, {"agency": "Legislative, Judicial, & Exec", "dept": "Secretary of State", "all_m": 12.68, "named_m": 7.85, "pct": 61.9}, {"agency": "Health and Human Services", "dept": "Dept of Managed Health Care", "all_m": 12.35, "named_m": 2.21, "pct": 17.9}, {"agency": "Natural Resources", "dept": "State Coastal Conservancy", "all_m": 12.3, "named_m": 11.21, "pct": 91.1}, {"agency": "Education", "dept": "CSU Sonoma", "all_m": 11.55, "named_m": 0.0, "pct": 0.0}, {"agency": "Labor & Workforce Development", "dept": "CA Workforce Investment Board", "all_m": 10.98, "named_m": 9.81, "pct": 89.3}, {"agency": "Education", "dept": "CSU Channel Islands", "all_m": 10.77, "named_m": 0.0, "pct": 0.0}, {"agency": "Government Operations", "dept": "Victim Compensation Board CA", "all_m": 9.93, "named_m": 3.73, "pct": 37.6}, {"agency": "Health and Human Services", "dept": "Mental Health Srvcs Oversight", "all_m": 9.82, "named_m": 9.0, "pct": 91.7}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Dept Alcoholic Beverage Cntrl", "all_m": 9.48, "named_m": 2.37, "pct": 25.0}, {"agency": "Health and Human Services", "dept": "Department of Rehabilitation", "all_m": 9.44, "named_m": 7.24, "pct": 76.7}, {"agency": "General Government", "dept": "Department of Finance", "all_m": 7.53, "named_m": 0.9, "pct": 12.0}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Department of Cannabis Control", "all_m": 7.35, "named_m": 3.95, "pct": 53.7}, {"agency": "Education", "dept": "CSU Dominguez Hills", "all_m": 7.02, "named_m": 0.0, "pct": 0.0}, {"agency": "General Government", "dept": "Peace Officer Standards & Trng", "all_m": 6.81, "named_m": 3.73, "pct": 54.8}, {"agency": "Health and Human Services", "dept": "Emergency Medical Service Auth", "all_m": 6.59, "named_m": 5.07, "pct": 76.9}, {"agency": "Legislative, Judicial, & Exec", "dept": "CA School Finance Authority", "all_m": 6.19, "named_m": 6.44, "pct": 104.0}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Department of Real Estate", "all_m": 6.12, "named_m": 2.04, "pct": 33.4}, {"agency": "Legislative, Judicial, & Exec", "dept": "Sec Health & Human Services", "all_m": 5.99, "named_m": 4.64, "pct": 77.4}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Civil Rights Department", "all_m": 5.84, "named_m": 1.16, "pct": 19.9}, {"agency": "Natural Resources", "dept": "State Lands Commission", "all_m": 5.82, "named_m": 3.34, "pct": 57.3}, {"agency": "Education", "dept": "School for the Deaf-Riverside", "all_m": 4.92, "named_m": 0.44, "pct": 9.0}, {"agency": "Education", "dept": "School for the Deaf-Fremont", "all_m": 4.74, "named_m": 0.53, "pct": 11.1}, {"agency": "Legislative, Judicial, & Exec", "dept": "Inspector General Office", "all_m": 4.26, "named_m": 0.54, "pct": 12.6}, {"agency": "Natural Resources", "dept": "CA Coastal Commission", "all_m": 3.93, "named_m": 1.26, "pct": 31.9}, {"agency": "Natural Resources", "dept": "Exposition Park", "all_m": 3.52, "named_m": 2.22, "pct": 63.2}, {"agency": "Natural Resources", "dept": "Office of Energy Infrastructur", "all_m": 3.28, "named_m": 0.83, "pct": 25.4}, {"agency": "Legislative, Judicial, & Exec", "dept": "Sec Environment Protection", "all_m": 3.17, "named_m": 1.61, "pct": 50.6}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "Horse Racing Board", "all_m": 3.11, "named_m": 1.14, "pct": 36.7}, {"agency": "Environmental Protection", "dept": "Env'l Health Hazard Assessment", "all_m": 3.02, "named_m": 0.89, "pct": 29.3}, {"agency": "Natural Resources", "dept": "Santa Monica Mtns Conservancy", "all_m": 2.78, "named_m": 2.73, "pct": 98.3}, {"agency": "Legislative, Judicial, & Exec", "dept": "State Board of Equalization", "all_m": 2.64, "named_m": 0.33, "pct": 12.5}, {"agency": "Legislative, Judicial, & Exec", "dept": "Governor's Office", "all_m": 2.64, "named_m": 0.46, "pct": 17.4}, {"agency": "Bus Consumer Srvcs & Housing", "dept": "California Privacy Protection", "all_m": 2.54, "named_m": 1.71, "pct": 67.5}, {"agency": "Government Operations", "dept": "Office of Data and Innovation", "all_m": 2.47, "named_m": 1.46, "pct": 59.2}, {"agency": "General Government", "dept": "CA Arts Council", "all_m": 2.36, "named_m": 1.99, "pct": 84.3}, {"agency": "Legislative, Judicial, & Exec", "dept": "Office of Tax Appeals", "all_m": 2.3, "named_m": 0.42, "pct": 18.4}, {"agency": "Education", "dept": "State Summer School for Arts", "all_m": 2.11, "named_m": 3.54, "pct": 167.7}, {"agency": "General Government", "dept": "State Public Defender", "all_m": 2.05, "named_m": 0.5, "pct": 24.3}, {"agency": "Labor & Workforce Development", "dept": "Public Employment Relations Bd", "all_m": 1.91, "named_m": 0.44, "pct": 23.1}, {"agency": "Legislative, Judicial, & Exec", "dept": "Bus Consmer Svcs & Hsng Secty", "all_m": 1.89, "named_m": 1.03, "pct": 54.9}, {"agency": "Natural Resources", "dept": "Delta Stewardship Council", "all_m": 1.78, "named_m": 0.73, "pct": 40.7}, {"agency": "Natural Resources", "dept": "San Diego River Conservancy", "all_m": 1.76, "named_m": 1.72, "pct": 98.0}, {"agency": "Natural Resources", "dept": "CA Tahoe Conservancy", "all_m": 1.71, "named_m": 0.98, "pct": 57.5}, {"agency": "Legislative, Judicial, & Exec", "dept": "CA Gambling Control Commission", "all_m": 1.67, "named_m": 1.1, "pct": 65.6}, {"agency": "Legislative, Judicial, & Exec", "dept": "Sec Gov't Operations Agency", "all_m": 1.65, "named_m": 0.8, "pct": 48.5}, {"agency": "Labor & Workforce Development", "dept": "Agricultural Labor Relation Bd", "all_m": 1.58, "named_m": 0.48, "pct": 30.6}, {"agency": "Education", "dept": "Diagnostic Centers", "all_m": 1.55, "named_m": 0.11, "pct": 7.2}, {"agency": "Natural Resources", "dept": "SF Bay Conservation Commission", "all_m": 1.52, "named_m": 0.61, "pct": 39.7}, {"agency": "Education", "dept": "CA School for the Blind", "all_m": 1.51, "named_m": 0.11, "pct": 7.6}, {"agency": "Natural Resources", "dept": "Sierra Nevada Conservancy", "all_m": 1.41, "named_m": 0.91, "pct": 64.6}, {"agency": "Health and Human Services", "dept": "Developmental Disabilities", "all_m": 1.27, "named_m": 0.35, "pct": 27.7}, {"agency": "Natural Resources", "dept": "San Gabriel & Lower LA Rivers", "all_m": 1.26, "named_m": 1.15, "pct": 91.1}, {"agency": "Legislative, Judicial, & Exec", "dept": "Tax Credit Allocation Commitee", "all_m": 1.17, "named_m": 0.16, "pct": 13.8}, {"agency": "General Government", "dept": "Fair Political Practices Comm", "all_m": 1.11, "named_m": 0.15, "pct": 13.7}, {"agency": "Government Operations", "dept": "State Personnel Board", "all_m": 1.06, "named_m": 0.1, "pct": 9.7}];
+
+const tbody = document.querySelector('#tbl tbody');
+let sortKey = 'all_m', sortDir = -1;
+
+function fmt(n) { return n.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}); }
+
+function render() {
+  const rows = [...DATA].sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (typeof va === 'string') return sortDir * va.localeCompare(vb);
+    return sortDir * (va - vb);
+  });
+  tbody.innerHTML = rows.map(r => {
+    const over = r.pct > 100.5;
+    const pctCls = r.pct >= 60 ? 'pct-good' : (r.pct < 15 ? 'pct-bad' : '');
+    const barW = Math.max(0, Math.min(100, r.pct));
+    return `<tr>
+      <td><span class="dept">${r.dept}</span><span class="agency">${r.agency}</span></td>
+      <td class="num">${fmt(r.all_m)}</td>
+      <td class="num">${fmt(r.named_m)}</td>
+      <td class="num ${pctCls}">${fmt(r.pct)}%</td>
+      <td class="bar-cell">${over
+        ? '<span class="flag">⚠ FILES DISAGREE</span>'
+        : `<div class="bar" role="img" aria-label="${r.pct}% visible"><i style="width:${barW}%"></i></div>`}</td>
+    </tr>`;
+  }).join('');
+  document.querySelectorAll('thead th').forEach(th => {
+    th.querySelector('.arrow').textContent = th.dataset.k === sortKey ? (sortDir === -1 ? '▼' : '▲') : '';
+  });
+}
+
+document.querySelectorAll('thead th').forEach(th => {
+  th.addEventListener('click', () => {
+    const k = th.dataset.k;
+    if (k === sortKey) sortDir *= -1; else { sortKey = k; sortDir = k === 'dept' ? 1 : -1; }
+    render();
+  });
+});
+render();
+</script>
